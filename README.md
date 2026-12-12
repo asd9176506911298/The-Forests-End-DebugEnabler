@@ -1,4 +1,18 @@
-# DebugMenuEnabler: Features and Keys
+# The Forests End DebugMenuEnabler
+# Game Link 
+- https://sephazon.itch.io/the-forests-end
+
+# Install BepinEx
+- https://github.com/BepInEx/BepInEx/releases/latest
+- BepInEx_win_x64_5.x.xx.x.zip
+- Put into Game root
+- Open Game will seen ```BepInEx\plugins```
+- Download https://github.com/asd9176506911298/The-Forests-End-DebugEnabler/releases/latest
+- put to ```BepInEx\plugins```
+- will seen
+- BepInEx\plugins\DebugMenuEnabler.dll
+
+# Features and Keys
 
 | Key | Feature |
 |---|---|
