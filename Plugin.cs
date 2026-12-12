@@ -42,8 +42,8 @@ namespace DebugMenuEnabler
         private readonly List<Collider2D> disabledColliders = new List<Collider2D>();
 
         // overlay state
-        private bool showColliders = false;   // F3: collider outlines
-        private bool showLabels = false;     // F4: hover labels (+ hover highlight), off by default
+        private bool showColliders = false;   // F4: all collider outlines
+        private bool showLabels = false;      // F5: hover label only (no extra drawing)
         private float nextRefreshTime;
         private readonly List<Collider2D> cachedColliders = new List<Collider2D>();
         private readonly List<bool> cachedIsPlayer = new List<bool>();
@@ -148,15 +148,15 @@ namespace DebugMenuEnabler
                 if (kb.f3Key.wasPressedThisFrame)
                     TeleportToSavedPosition();
 
-                // F5: toggle collider outlines
-                if (kb.f5Key.wasPressedThisFrame)
+                // F4: toggle collider outlines
+                if (kb.f4Key.wasPressedThisFrame)
                 {
                     showColliders = !showColliders;
                     Logger.LogInfo("Collider outlines = " + showColliders);
                 }
 
-                // F4: toggle hover labels
-                if (kb.f4Key.wasPressedThisFrame)
+                // F5: toggle hover labels
+                if (kb.f5Key.wasPressedThisFrame)
                 {
                     showLabels = !showLabels;
                     Logger.LogInfo("Hover labels = " + showLabels);
@@ -594,8 +594,9 @@ namespace DebugMenuEnabler
             {
                 if (c == null || !c.enabled || !c.gameObject.activeInHierarchy)
                     continue;
-                // Colliders merged into a composite are drawn via the composite.
-                if (c.compositeOperation != Collider2D.CompositeOperation.None)
+                // Tilemap colliders only have a huge bounding box as a fallback shape;
+                // their real outline is drawn by the CompositeCollider2D they feed into.
+                if (c.GetType().Name == "TilemapCollider2D")
                     continue;
 
                 cachedColliders.Add(c);
