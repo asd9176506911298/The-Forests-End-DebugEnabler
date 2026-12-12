@@ -10,7 +10,7 @@
 - Download https://github.com/asd9176506911298/The-Forests-End-DebugEnabler/releases/latest
 - put to ```BepInEx\plugins```
 - will seen
-- BepInEx\plugins\DebugMenuEnabler.dll
+- ```BepInEx\plugins\DebugMenuEnabler.dll```
 
 # Features and Keys
 
